@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Tool } from "../tools-data";
 
-const baseUrl = "https://docforge.app";
+const baseUrl = "https://docforge-pink.vercel.app";
 
 export function toolMetadata(tool: Tool): Metadata {
   return {

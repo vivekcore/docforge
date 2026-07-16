@@ -18,7 +18,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://docforge.app"),
+  metadataBase: new URL("https://docforge-pink.vercel.app"),
   title: {
     default: "DocForge - Free Online Developer Tools | Convert, Compress, Edit",
     template: "%s | DocForge",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://docforge.app",
+    url: "https://docforge-pink.vercel.app",
     siteName: "DocForge",
     title: "DocForge - Free Online Developer Tools",
     description:
@@ -57,7 +57,7 @@ const siteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "DocForge",
-  url: "https://docforge.app",
+  url: "https://docforge-pink.vercel.app",
   description:
     "Free online developer tools for documents, text, images, and more. All processing happens entirely in your browser — nothing is ever uploaded to any server.",
   applicationCategory: "UtilityApplication",

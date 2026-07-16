@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/_next/",
     },
-    sitemap: "https://docforge.app/sitemap.xml",
+    sitemap: "https://docforge-pink.vercel.app/sitemap.xml",
   };
 }

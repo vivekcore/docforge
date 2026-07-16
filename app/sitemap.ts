@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { tools } from "./tools-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://docforge.app";
+  const baseUrl = "https://docforge-pink.vercel.app";
 
   const toolPages = tools.map((tool) => ({
     url: `${baseUrl}/tools/${tool.slug}`,
