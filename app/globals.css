@@ -1,8 +1,45 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f6f6;
+  --foreground: #111111;
+
+  --indigo-50: #f6f6f6;
+  --indigo-100: #eeeeee;
+  --indigo-200: #dcdcdc;
+  --indigo-300: #c8c8c8;
+  --indigo-400: #a0a0a0;
+  --indigo-500: #808080;
+  --indigo-600: #111111;
+  --indigo-700: #000000;
+  --indigo-800: #000000;
+  --indigo-900: #000000;
+  --indigo-950: #000000;
+
+  --violet-500: #111111;
+  --violet-600: #000000;
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #f6f6f6;
+
+  --indigo-50: #000000;
+  --indigo-100: #111111;
+  --indigo-200: #2a2a2a;
+  --indigo-300: #333333;
+  --indigo-400: #555555;
+  --indigo-500: #808080;
+  --indigo-600: #ffffff;
+  --indigo-700: #f6f6f6;
+  --indigo-800: #eeeeee;
+  --indigo-900: #dcdcdc;
+  --indigo-950: #f6f6f6;
+
+  --violet-500: #ffffff;
+  --violet-600: #f6f6f6;
 }
 
 @theme inline {
@@ -10,17 +47,45 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-gray-50: #f6f6f6;
+  --color-gray-100: #eeeeee;
+  --color-gray-200: #dcdcdc;
+  --color-gray-300: #c8c8c8;
+  --color-gray-400: #a0a0a0;
+  --color-gray-500: #808080;
+  --color-gray-600: #555555;
+  --color-gray-700: #3a3a3a;
+  --color-gray-800: #2a2a2a;
+  --color-gray-900: #111111;
+  --color-gray-950: #000000;
+
+  --color-indigo-50: var(--indigo-50);
+  --color-indigo-100: var(--indigo-100);
+  --color-indigo-200: var(--indigo-200);
+  --color-indigo-300: var(--indigo-300);
+  --color-indigo-400: var(--indigo-400);
+  --color-indigo-500: var(--indigo-500);
+  --color-indigo-600: var(--indigo-600);
+  --color-indigo-700: var(--indigo-700);
+  --color-indigo-800: var(--indigo-800);
+  --color-indigo-900: var(--indigo-900);
+  --color-indigo-950: var(--indigo-950);
+
+  --color-violet-500: var(--violet-500);
+  --color-violet-600: var(--violet-600);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
 }
