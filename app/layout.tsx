@@ -50,6 +50,9 @@ export const metadata: Metadata = {
     description:
       "20+ free browser-based tools — convert, compress, merge, edit. 100% browser-based, nothing leaves your device.",
   },
+  verification: {
+    google: "9Lh4ONjHql8zsfk9WyfmhSCVgKk3fJBx0rDPVNNw_1E",
+  },
   category: "technology",
 };
 
