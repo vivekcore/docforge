@@ -1,66 +1,37 @@
-"use client";
+import type { Metadata } from "next";
+import ToolPageLayout from "../../components/ToolPageLayout";
+import ToolClient from "./tool";
+import { toolMetadata, toolJsonLd } from "../seo";
+import { tools } from "../../tools-data";
 
-import { useState } from "react";
-import { useCopy } from "../tool-client";
+const tool = tools.find((t) => t.slug === "base64")!;
 
-export default function Base64Page() {
-  const [input, setInput] = useState("");
-  const [output, setOutput] = useState("");
-  const [error, setError] = useState("");
-  const { copied, copy } = useCopy();
+export const metadata: Metadata = toolMetadata(tool);
 
-  const encode = () => {
-    setError("");
-    try {
-      setOutput(btoa(input));
-    } catch (e) {
-      setError(String(e));
-    }
-  };
+const howItWorks = [
+  "Enter text or a Base64 string in the input area",
+  "Click Encode to convert text to Base64, or Decode to convert Base64 back to text",
+  "Copy the result to your clipboard with one click",
+];
 
-  const decode = () => {
-    setError("");
-    try {
-      setOutput(atob(input));
-    } catch (e) {
-      setError(String(e));
-    }
-  };
-
+export default function ToolPage() {
+  const jsonLd = toolJsonLd(tool, howItWorks);
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 animate-fade-in">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50">Base64 Encode/Decode</h1>
-        <p className="mt-1 text-gray-500 dark:text-gray-400">Encode or decode text to/from Base64</p>
-      </div>
-
-      <div className="mb-4">
-        <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">Input</label>
-        <textarea value={input} onChange={e => setInput(e.target.value)} rows={8}
-          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 text-sm font-mono focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none resize-y"
-          placeholder="Enter text to encode or decode..."
-        />
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <button onClick={encode} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 transition-colors">Encode</button>
-        <button onClick={decode} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 transition-colors">Decode</button>
-        <button onClick={() => { setInput(""); setOutput(""); setError(""); }} className="rounded-xl border border-gray-200 dark:border-gray-700 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Clear</button>
-      </div>
-
-      {output && (
-        <div className="mt-6">
-          <div className="mb-1.5 flex items-center justify-between">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Output</label>
-            <button onClick={() => copy(output)} className="text-xs text-gray-700 dark:text-gray-300 hover:underline">{copied ? "Copied!" : "Copy"}</button>
-          </div>
-          <textarea value={output} readOnly rows={8}
-            className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4 text-sm font-mono resize-y"
-          />
-        </div>
-      )}
-
-      {error && <div className="mt-4 text-sm text-gray-700 bg-gray-100 dark:bg-gray-800 rounded-lg p-3">{error}</div>}
-    </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ToolPageLayout
+        title={tool.name}
+        description={tool.description}
+        howItWorks={howItWorks}
+        faqs={[
+          { q: "What is Base64 encoding used for?", a: "Base64 is commonly used to encode binary data for transmission over text-based protocols like email or embedding images in HTML/CSS." },
+          { q: "Can I encode files with this tool?", a: "This tool handles text input only. For file encoding, consider using a dedicated file-to-Base64 converter." },
+        ]}
+        relatedCategory={tool.category}
+        currentSlug={tool.slug}
+      >
+        <ToolClient />
+      </ToolPageLayout>
+    </>
   );
 }
