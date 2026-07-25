@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./header";
 import Footer from "./footer";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -124,6 +125,7 @@ export default function RootLayout({
         <div id="container-1cb71c86aba0624950d1f1aa2d1a9d3e" />
         <script async src="https://pl30392449.effectivecpmnetwork.com/71/7a/a9/717aa93cc979891de013bf7977e17394.js" />
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
