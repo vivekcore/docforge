@@ -105,7 +105,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
-        <link rel="icon" type="image/png" href="/logo.png" sizes="239x243" />
+        <link rel="icon" type="image/png" href="/logo.png" sizes="100x100" />
         <meta name="application-name" content="DocForge" />
         <meta name="apple-mobile-web-app-title" content="DocForge" />
         <meta name="theme-color" content="#0c0c14" />
@@ -114,15 +114,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-base text-text-primary">
         <Header />
         <main className="flex-1">{children}</main>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `atOptions = { 'key' : '3714e641287882e8691220fdc56b1369', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };`,
-          }}
-        />
-        <script async src="https://www.highperformanceformat.com/3714e641287882e8691220fdc56b1369/invoke.js" />
-        <script async data-cfasync="false" src="https://pl30392448.effectivecpmnetwork.com/1cb71c86aba0624950d1f1aa2d1a9d3e/invoke.js" />
-        <div id="container-1cb71c86aba0624950d1f1aa2d1a9d3e" />
-        <script async src="https://pl30392449.effectivecpmnetwork.com/71/7a/a9/717aa93cc979891de013bf7977e17394.js" />
         <Footer />
       </body>
     </html>

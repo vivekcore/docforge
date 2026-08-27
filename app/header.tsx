@@ -23,7 +23,7 @@ export default function Header() {
       <div className="tool-container">
         <div className="flex h-16 items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <Image src="/logo.png" alt="DocForge" width={26} height={26} className="shrink-0 rounded-lg" priority />
+            <Image src="/logo.png" alt="DocForge" width={38} height={38} className="shrink-0 rounded-xl" priority />
             <span className="text-sm font-bold tracking-tight text-text-primary group-hover:text-accent transition-colors">
               DocForge
             </span>

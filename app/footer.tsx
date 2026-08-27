@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
-              <Image src="/logo.png" alt="DocForge" width={24} height={24} className="shrink-0" />
+              <Image src="/logo.png" alt="DocForge" width={34} height={34} className="shrink-0" />
               <span className="text-sm font-bold text-text-primary">DocForge</span>
             </div>
             <p className="text-xs text-text-muted leading-relaxed max-w-sm">
