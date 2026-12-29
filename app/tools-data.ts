@@ -9,6 +9,14 @@ export interface Tool {
 
 export const tools: Tool[] = [
   {
+    slug: "pdf-studio",
+    name: "PDF Studio",
+    description: "Combine photos and PDFs, reorder pages, rotate and remove them",
+    category: "Documents",
+    icon: `<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3h13v15H8zM4 7v14h13M11 14l3-4 2 2 2-3M12 7h2"/></svg>`,
+    color: "from-emerald-600 to-emerald-700",
+  },
+  {
     slug: "html-markdown",
     name: "HTML ↔ Markdown",
     description: "Convert HTML to Markdown and Markdown to HTML instantly",
@@ -157,6 +165,7 @@ export const categoryIcons: Record<string, string> = {
 };
 
 export function matchesTool(tool: Tool, query: string) {
-  const searchable = [tool.name, tool.description, tool.category, tool.slug].join(" ").toLowerCase();
+  const keywords = tool.slug === "pdf-studio" ? "images to pdf jpg jpeg png webp organize rearrange delete pages" : "";
+  const searchable = [keywords, tool.name, tool.description, tool.category, tool.slug].join(" ").toLowerCase();
   return query.toLowerCase().trim().split(/\s+/).every(word => searchable.includes(word));
 }

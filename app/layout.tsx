@@ -1,3 +1,4 @@
+import { tools } from "./tools-data";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | DocForge",
   },
   description:
-    "17 free browser-based tools for developers and document work. Convert HTML to Markdown, merge/split PDFs, format JSON, generate QR codes, and more. 100% free, no sign-up, files never leave your device.",
+    `${tools.length} free browser-based tools for developers and document work. Convert HTML to Markdown, merge/split PDFs, format JSON, generate QR codes, and more. 100% free, no sign-up, files never leave your device.`,
   keywords: [
     "free online tools", "developer tools", "PDF merger", "PDF splitter",
     "HTML to Markdown", "JSON formatter", "base64 encoder", "QR code generator",
@@ -36,13 +37,13 @@ export const metadata: Metadata = {
     siteName: "DocForge",
     title: "DocForge - Free Online Developer Tools",
     description:
-      "17 free browser-based tools. All processing happens in your browser — nothing is ever uploaded.",
+      `${tools.length} free browser-based tools. All processing happens in your browser — nothing is ever uploaded.`,
   },
   twitter: {
     card: "summary_large_image",
     title: "DocForge - Free Online Developer Tools",
     description:
-      "17 free browser-based tools — convert, compress, merge, edit. 100% browser-based, nothing leaves your device.",
+      `${tools.length} free browser-based tools — convert, compress, merge, edit. 100% browser-based, nothing leaves your device.`,
   },
   verification: {
     google: "9Lh4ONjHql8zsfk9WyfmhSCVgKk3fJBx0rDPVNNw_1E",
@@ -64,23 +65,7 @@ const siteJsonLd = {
     price: "0",
     priceCurrency: "USD",
   },
-  featureList: [
-    "HTML to Markdown converter",
-    "PDF merge and split",
-    "PDF to JPG converter",
-    "ZIP compressor and extractor",
-    "Image compressor",
-    "JSON formatter and validator",
-    "QR code generator",
-    "Base64 encode/decode",
-    "URL encoder/decoder",
-    "Case converter",
-    "Word counter",
-    "Text diff checker",
-    "Regex tester",
-    "Color converter",
-    "Lorem ipsum generator",
-  ],
+  featureList: tools.map(tool => tool.name),
 };
 
 export default function RootLayout({
