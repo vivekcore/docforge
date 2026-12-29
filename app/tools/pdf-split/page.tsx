@@ -10,8 +10,8 @@ export const metadata: Metadata = toolMetadata(tool);
 
 const howItWorks = [
   "Upload a PDF file to see its page count",
-  "Specify the pages to extract using ranges like 1-3,5,7-9",
-  "Click Extract Pages to download the new PDF",
+  "Tap previews or specify the pages to extract using ranges like 1-3,5,7-9",
+  "Download a single PDF or a ZIP with one PDF per selected page",
 ];
 
 export default function ToolPage() {

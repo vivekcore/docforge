@@ -16,7 +16,8 @@ function rgbToHex(r: number, g: number, b: number) {
 function rgbToHsl(r: number, g: number, b: number) {
   r /= 255; g /= 255; b /= 255;
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  let h = 0, s = 0, l = (max + min) / 2;
+  let h = 0, s = 0;
+  const l = (max + min) / 2;
   if (max !== min) {
     const d = max - min;
     s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
@@ -50,8 +51,6 @@ function clamp(v: number, min: number, max: number) {
 
 export default function ColorConverterTool() {
   const [hex, setHex] = useState("#6366f1");
-  const [rgb, setRgb] = useState({ r: 99, g: 102, b: 241 });
-  const [hsl, setHsl] = useState({ h: 239, s: 84, l: 67 });
   const [hexInput, setHexInput] = useState("#6366f1");
   const [rgbInput, setRgbInput] = useState("99, 102, 241");
   const [hslInput, setHslInput] = useState("239, 84%, 67%");
@@ -62,10 +61,8 @@ export default function ColorConverterTool() {
     if (!c) return;
     setHex(h);
     setHexInput(h);
-    setRgb(c);
     setRgbInput(`${c.r}, ${c.g}, ${c.b}`);
     const hslVal = rgbToHsl(c.r, c.g, c.b);
-    setHsl(hslVal);
     setHslInput(`${hslVal.h}, ${hslVal.s}%, ${hslVal.l}%`);
   }, []);
 
@@ -74,10 +71,8 @@ export default function ColorConverterTool() {
     const h = rgbToHex(r, g, b);
     setHex(h);
     setHexInput(h);
-    setRgb({ r, g, b });
     setRgbInput(`${r}, ${g}, ${b}`);
     const hslVal = rgbToHsl(r, g, b);
-    setHsl(hslVal);
     setHslInput(`${hslVal.h}, ${hslVal.s}%, ${hslVal.l}%`);
   }, []);
 
@@ -87,9 +82,7 @@ export default function ColorConverterTool() {
     const hexVal = rgbToHex(c.r, c.g, c.b);
     setHex(hexVal);
     setHexInput(hexVal);
-    setRgb(c);
     setRgbInput(`${c.r}, ${c.g}, ${c.b}`);
-    setHsl({ h, s, l });
     setHslInput(`${h}, ${s}%, ${l}%`);
   }, []);
 

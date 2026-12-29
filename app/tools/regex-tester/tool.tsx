@@ -11,24 +11,19 @@ export default function RegexTesterTool() {
   const [pattern, setPattern] = useState("");
   const [flags, setFlags] = useState("");
   const [testText, setTestText] = useState("");
-  const [error, setError] = useState("");
-
-  const matches = useMemo((): Match[] => {
-    setError("");
-    if (!pattern) return [];
+  const { matches, error } = useMemo(() => {
+    const matches: Match[] = [];
     try {
-      const regex = new RegExp(pattern, flags);
-      const found: Match[] = [];
-      let m: RegExpExecArray | null;
-      let lastIndex = 0;
-      while ((m = regex.exec(testText)) !== null) {
-        found.push({ index: m.index, text: m[0] });
-        if (m.index === regex.lastIndex) regex.lastIndex++;
+      if (pattern) {
+        const regex = new RegExp(pattern, flags);
+        const results = regex.global ? testText.matchAll(regex) : [regex.exec(testText)];
+        for (const match of results) {
+          if (match) matches.push({ index: match.index, text: match[0] });
+        }
       }
-      return found;
+      return { matches, error: "" };
     } catch (e) {
-      setError(String(e));
-      return [];
+      return { matches, error: String(e) };
     }
   }, [pattern, flags, testText]);
 
@@ -79,7 +74,7 @@ export default function RegexTesterTool() {
       )}
 
       <div className="mt-4 flex gap-2">
-        <button onClick={() => { setPattern(""); setFlags(""); setTestText(""); setError(""); }} className="rounded-lg border border-border-light px-5 py-2.5 text-xs font-medium text-text-secondary hover:bg-hover transition-colors">Clear</button>
+        <button onClick={() => { setPattern(""); setFlags(""); setTestText("");}} className="rounded-lg border border-border-light px-5 py-2.5 text-xs font-medium text-text-secondary hover:bg-hover transition-colors">Clear</button>
       </div>
     </>
   );

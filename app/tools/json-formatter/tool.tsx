@@ -57,13 +57,13 @@ export default function JsonFormatterTool() {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={format}
-          className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-base transition-colors hover:bg-accent-hover"
+          className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           Format
         </button>
         <button
           onClick={minify}
-          className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-base transition-colors hover:bg-accent-hover"
+          className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           Minify
         </button>

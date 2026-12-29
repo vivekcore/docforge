@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./header";
 import Footer from "./footer";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
 
 const geistMono = localFont({
   src: "../font/GeistPixel-Regular-VariableFont_ELSH.ttf",
@@ -24,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | DocForge",
   },
   description:
-    "20+ free browser-based tools for developers and document work. Convert HTML to Markdown, merge/split PDFs, format JSON, generate QR codes, and more. 100% free, no sign-up, files never leave your device.",
+    "17 free browser-based tools for developers and document work. Convert HTML to Markdown, merge/split PDFs, format JSON, generate QR codes, and more. 100% free, no sign-up, files never leave your device.",
   keywords: [
     "free online tools", "developer tools", "PDF merger", "PDF splitter",
     "HTML to Markdown", "JSON formatter", "base64 encoder", "QR code generator",
@@ -42,13 +36,13 @@ export const metadata: Metadata = {
     siteName: "DocForge",
     title: "DocForge - Free Online Developer Tools",
     description:
-      "20+ free browser-based tools. All processing happens in your browser — nothing is ever uploaded.",
+      "17 free browser-based tools. All processing happens in your browser — nothing is ever uploaded.",
   },
   twitter: {
     card: "summary_large_image",
     title: "DocForge - Free Online Developer Tools",
     description:
-      "20+ free browser-based tools — convert, compress, merge, edit. 100% browser-based, nothing leaves your device.",
+      "17 free browser-based tools — convert, compress, merge, edit. 100% browser-based, nothing leaves your device.",
   },
   verification: {
     google: "9Lh4ONjHql8zsfk9WyfmhSCVgKk3fJBx0rDPVNNw_1E",
@@ -97,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -105,10 +99,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
-        <link rel="icon" type="image/png" href="/logo.png" sizes="100x100" />
+        <link rel="icon" type="image/svg+xml" href="/mark.svg" sizes="any" />
         <meta name="application-name" content="DocForge" />
         <meta name="apple-mobile-web-app-title" content="DocForge" />
-        <meta name="theme-color" content="#0c0c14" />
+        <meta name="theme-color" content="#f8f8f3" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="min-h-full flex flex-col bg-base text-text-primary">
