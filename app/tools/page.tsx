@@ -1,13 +1,14 @@
+import { tools } from "../tools-data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "All Free Online Tools",
   description:
-    "Browse all 17 free online developer tools. Convert HTML to Markdown, merge and split PDFs, compress ZIP files, format JSON, generate QR codes, and more — all in your browser.",
+    `Browse all ${tools.length} free online developer tools. Convert HTML to Markdown, merge and split PDFs, compress ZIP files, format JSON, generate QR codes, and more — all in your browser.`,
   openGraph: {
     title: "All Free Online Tools | DocForge",
     description:
-      "Browse all 17 free online developer tools. All processing happens in your browser — nothing leaves your device.",
+      `Browse all ${tools.length} free online developer tools. All processing happens in your browser — nothing leaves your device.`,
   },
 };
 

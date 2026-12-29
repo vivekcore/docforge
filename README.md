@@ -1,6 +1,6 @@
 # DocForge
 
-17 browser tools for documents, text, images and developer tasks. Search by task, filter by category, or star tools to save them on this device. Press **Ctrl+K** or **⌘K** anywhere to switch tools.
+18 browser tools for documents, text, images and developer tasks. Search by task, filter by category, or star tools to save them on this device. Press **Ctrl+K** or **⌘K** anywhere to switch tools.
 
 ## Run locally
 
@@ -21,6 +21,7 @@ npm run build
 
 ## Working with files
 
+- **PDF Studio** combines PDFs and photos. Drag pages or use the arrows, rotate, remove or undo edits. Photos are encoded as JPEG on white and fit A4, Letter or their original dimensions. The latest 30 edits are kept in memory until reset or navigation.
 - **Split PDF** displays 12 previews at a time. Select thumbnails or type ranges such as `1-3, 7`. Export a combined PDF or a ZIP of individual pages. Overlapping ranges are deduplicated in source order.
 - **DOCX to HTML · PDF to Text** keeps the existing `/tools/pdf-to-word` address. PDF extraction requires selectable text. Scans need OCR first.
 - Files are processed in browser memory. Large archives, documents and images can exhaust available memory. The saved tools list stores only tool slugs under `docforge.favorites` in local storage.
