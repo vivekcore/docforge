@@ -27,7 +27,7 @@ function generate(mode: Mode, count: number): string {
 
   const makeSentence = () => {
     const len = sentenceLength();
-    let words: string[] = [];
+    const words: string[] = [];
     for (let i = 0; i < len; i++) {
       words.push(loremWords[Math.floor(Math.random() * loremWords.length)]);
     }
@@ -35,7 +35,7 @@ function generate(mode: Mode, count: number): string {
   };
 
   if (mode === "words") {
-    let result: string[] = [];
+    const result: string[] = [];
     for (let i = 0; i < n; i++) {
       result.push(loremWords[Math.floor(Math.random() * loremWords.length)]);
     }

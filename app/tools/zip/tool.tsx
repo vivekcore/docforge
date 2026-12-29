@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { useFileUpload, formatBytes } from "../tool-client";
 
 interface ZipEntry {
@@ -18,13 +18,13 @@ export default function ZipTool() {
   const [compressing, setCompressing] = useState(false);
   const [dragOver, setDragOver] = useState(false);
 
-  const { file: zipFile, setFile: setZipFile, trigger: triggerZip, dropHandlers: zipDrop, FileInput: ZipInput } = useFileUpload(".zip");
+  const { file: zipFile, setFile: setZipFile, trigger: triggerZip, dropHandlers: zipDrop, FileInput: ZipInput } = useFileUpload(".zip", extract);
   const [zipEntries, setZipEntries] = useState<ZipEntry[]>([]);
   const [extracting, setExtracting] = useState(false);
   const [extractError, setExtractError] = useState("");
 
-  useEffect(() => {
-    if (!zipFile) return;
+  function extract(zipFile: File) {
+    setZipEntries([]);
     setExtracting(true);
     setExtractError("");
     (async () => {
@@ -46,7 +46,7 @@ export default function ZipTool() {
       }
       setExtracting(false);
     })();
-  }, [zipFile]);
+  }
 
   const addFiles = (newFiles: FileList | File[]) => {
     setFiles((prev) => [...prev, ...Array.from(newFiles)]);
@@ -226,7 +226,7 @@ export default function ZipTool() {
 
           {extracting && (
             <p className="text-center py-8 text-sm text-text-muted">
-              Loading ZIP contents\u2026
+              Loading ZIP contents…
             </p>
           )}
 

@@ -14,19 +14,24 @@ export function useCopy() {
   return { copied, copy };
 }
 
-export function useFileUpload(accept: string) {
+export function useFileUpload(accept: string, onSelect?: (file: File) => void) {
   const [file, setFile] = useState<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const trigger = () => inputRef.current?.click();
 
+  function select(next: File) { setFile(next); onSelect?.(next); }
   const dropHandlers = {
+    role: "button", tabIndex: 0,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trigger(); }
+    },
     onDragOver: (e: React.DragEvent) => { e.preventDefault(); e.currentTarget.classList.add("border-gray-900", "bg-gray-100/50", "dark:bg-gray-800/30", "dark:border-gray-100"); },
     onDragLeave: (e: React.DragEvent) => { e.currentTarget.classList.remove("border-gray-900", "bg-gray-100/50", "dark:bg-gray-800/30", "dark:border-gray-100"); },
     onDrop: (e: React.DragEvent) => {
       e.preventDefault();
       e.currentTarget.classList.remove("border-gray-900", "bg-gray-100/50", "dark:bg-gray-800/30", "dark:border-gray-100");
       const f = e.dataTransfer.files[0];
-      if (f) setFile(f);
+      if (f) select(f);
     },
   };
 
@@ -42,7 +47,7 @@ export function useFileUpload(accept: string) {
         type="file"
         accept={accept}
         className="hidden"
-        onChange={(e) => e.target.files?.[0] && setFile(e.target.files[0])}
+        onChange={(e) => e.target.files?.[0] && select(e.target.files[0])}
       />
     ),
   };

@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DocForge
 
-## Getting Started
+17 browser tools for documents, text, images and developer tasks. Search by task, filter by category, or star tools to save them on this device. Press **Ctrl+K** or **⌘K** anywhere to switch tools.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node 24 and npm. No API keys or database are needed.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Before opening a PR, run the following checks.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm test
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Working with files
 
-## Learn More
+- **Split PDF** displays 12 previews at a time. Select thumbnails or type ranges such as `1-3, 7`. Export a combined PDF or a ZIP of individual pages. Overlapping ranges are deduplicated in source order.
+- **DOCX to HTML · PDF to Text** keeps the existing `/tools/pdf-to-word` address. PDF extraction requires selectable text. Scans need OCR first.
+- Files are processed in browser memory. Large archives, documents and images can exhaust available memory. The saved tools list stores only tool slugs under `docforge.favorites` in local storage.
 
-To learn more about Next.js, take a look at the following resources:
+## Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add the tool to `app/tools-data.ts` and create a route in `app/tools/<slug>`. Use the shared tool layout and metadata helpers. Keep file processing in client components and load large libraries on demand. PDF.js consumers share the local worker configuration in `app/tools/pdf.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For a browser smoke test, save a tool, reload, and open it from Saved. Use quick search to open Split PDF. With a three-page file, check that `1-4` blocks export and `1,3` produces two pages in the PDF and two single-page files in the ZIP. Repeat at phone width.
